@@ -7,6 +7,116 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.11] - 2025-11-21
+
+### Added
+- Telemetry: Add OpenTelemetry metadata for better filtering and grouping in ClickHouse dashboards
+  - Resource-level: deployment.environment, service.instance.id, os.type, os.arch, automation.api
+  - Workflow-level: workflow.execution_id, workflow.url, workflow.format, workflow.trigger_source
+  - Step-level: step.process, step.selector, step.url, step.text_length for improved filtering
+- MCP: Add post-action verification to missing action tools
+- MCP: Add activate_window before actions and enhance press_key_global
+- MCP: Make ui_diff_before_after and include_tree_after_action mandatory
+- MCP: Make verify_timeout_ms optional with 2000ms default
+- MCP: Add bring_to_front flag to separate foreground from window management
+
+### Fixed
+- MCP: Use text: selector instead of value: for set_value auto-verification
+- MCP: Hide #ID selectors in compact YAML tree view
+- MCP: Add unwrap_or(2000) to verify_timeout_ms in verification code
+- MCP: Set in_sequence flag in dispatch_tool to prevent double window management
+- Windows: Use AttachThreadInput to bypass Windows focus-stealing prevention
+
+### Changed
+- MCP: Skip tree building when both verify fields are empty
+- MCP: Make highlight_before_action a required boolean parameter
+- MCP: Flatten FontStyle into HighlightElementArgs
+- MCP: Change maximize_target default from true to false
+- Editor: Add .editorconfig and fix .gitattributes line endings
+
+### Documentation
+- MCP: Improve MCP agent prompt with selector syntax guide
+- MCP: Update MCP agent prompt with tool behavior defaults
+
+## [0.23.10] - 2025-11-20
+
+### Added
+- MCP: Add local-copy execution mode for TypeScript workflows to fix S3/rclone symlink issues
+- Window management: Add BringWindowToTop and SetForegroundWindow to window management
+
+### Changed
+- Workflow: Copy workflow files to local temp directory before execution for better performance and symlink support
+- MCP: Default MCP_EXECUTION_MODE to "local-copy" in agent wrapper
+
+## [0.23.9] - 2025-11-20
+
+### Added
+- MCP: Add optional window management parameters to all MCP tools
+- Docs: Add Bounty Developer Program section to README
+
+### Fixed
+- Tests: Add missing skip_preflight_check and window_mgmt fields to ExecuteSequenceArgs test instantiations
+- Style: Run cargo fmt to fix formatting issues
+
+## [0.23.8] - 2025-11-20
+
+### Added
+- KV package: New @mediar-ai/kv package for workflow state sharing with Memory, File, and Redis adapters
+
+### Changed
+- CLI: Add sync_kv_package() to version management for release automation
+- CI: Remove Linux from Python wheels workflow
+- Test: Ignore debugger detach tests failing in CI
+
+## [0.23.7] - 2025-11-18
+
+### Fixed
+- Linux: Add missing trait method implementations (maximize_window_keyboard, minimize_window_keyboard, get_native_window_handle)
+- Linux: Fix press_key signature to match trait definition
+- Linux: Add Process selector case handling in selector matching
+- Element: Fix unused variable warning
+
+### Changed
+- CI: Remove Linux builds from MCP and NPM publish workflows (Windows-only for now)
+
+## [0.23.6] - 2025-11-18
+
+### Added
+- TypeScript workflow: Export WorkflowBuilder and add function overloads for type inference
+- MCP: Guidance for server-side dev log tools and screenshot investigation
+- Window management: Add window manager module for optimized window state management
+- Window management: Integrate UWP window management support with keyboard-based maximize/restore
+- Selector: Add Process selector for targeting elements by process name
+- Workflow: Add workflow_id parameter for env state persistence
+- Test: Add comprehensive UWP window management tests
+
+### Changed
+- **BREAKING**: Renamed `include_tree` parameter to `include_tree_after_action` across all MCP tools and YAML workflows for clearer semantics
+- **BREAKING**: Enforce mandatory process scoping to eliminate desktop-wide searches - all selectors must include `process:` prefix
+- **BREAKING**: Make clear_before_typing, highlight_before_action, and click_position mandatory parameters
+- **BREAKING**: Make verification parameters mandatory for all action tools
+- Selector: Replace PID parameter with process selector in capture_element_screenshot
+- Performance: Optimize window search depth from 10 to 5
+- Performance: Remove click action delays for faster automation
+- Performance: Remove bounds stability checking for faster Windows element interactions
+- Refactor: Remove element IDs from compact YAML tree view
+- Refactor: Consolidate window management with UWP support in MCP tools
+- MCP: Update tool descriptions to recommend process selector over PID
+
+### Fixed
+- Test: Fix notepad test to use correct process selector syntax
+- Test: Ignore browser script tests failing in CI due to extension connection timeout
+- Selector: Restore boolean operators for non-text prefixed selectors
+- Selector: Handle special characters in prefixed selectors
+- Security: Update js-yaml to fix prototype pollution vulnerability
+- MCP: Fix timeout inconsistency in wait_for_element error details
+- MCP: Ensure window restoration in all error paths
+- MCP: Add tree data management guidance to prevent redundant get_window_tree calls
+- Inline autocomplete: Dismiss before pressing Enter/Return
+- Workflow: Gracefully handle user cancellation in workflow execution
+- CI: Resolve module resolution error in Node.js tests (#367)
+- Formatting: Apply cargo fmt and fix all clippy warnings
+
 ## [0.23.5] - 2025-11-13
 
 ### Changed
